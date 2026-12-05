@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Switch the optional Liquid Glass (hyprglass) setup on or off.
+# Radii and squircle stay in hyprland.lua and are never changed here.
+set -euo pipefail
+
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/hypr"
+MARKER="$CFG/liquid-glass.enabled"
+GLASS_FILE="$CFG/liquid-glass.lua"
+GLASS_SO="$HOME/.local/src/hyprglass/hyprglass.so"
+
+widgets=(
+  desktop-widget-0000000000000001
+  desktop-widget-0000000000000003
+  desktop-widget-0000000000000004
+  desktop-widget-0000000000000005
+)
+
+set_opacity() {
+  local path="$1" value="$2"
+  noctalia msg config-set "$path" "$value" >/dev/null 2>&1 || true
+}
+
+glass_on() {
+  [[ -f "$GLASS_FILE" ]] || { printf 'Нет %s\n' "$GLASS_FILE" >&2; exit 1; }
+  set_opacity bar.default.background_opacity 0.05
+  set_opacity dock.background_opacity 0.06
+  for id in "${widgets[@]}"; do
+    set_opacity "desktop_widgets.widget.$id.settings.background_opacity" 0.2
+  done
+  : > "$MARKER"
+  hyprctl reload >/dev/null 2>&1 || true
+  printf 'Liquid Glass: ON\n'
+}
+
+glass_off() {
+  rm -f "$MARKER"
+  set_opacity bar.default.background_opacity 0.62
+  set_opacity dock.background_opacity 0.88
+  for id in "${widgets[@]}"; do
+    set_opacity "desktop_widgets.widget.$id.settings.background_opacity" 0.6
+  done
+  hyprctl reload >/dev/null 2>&1 || true
+  # Reload leaves an already loaded plugin in memory; unload it explicitly.
+  hyprctl plugin unload "$GLASS_SO" >/dev/null 2>&1 || true
+  printf 'Liquid Glass: OFF\n'
+}
+
+case "${1:-status}" in
+  on) glass_on ;;
+  off) glass_off ;;
+  status)
+    if [[ -f "$MARKER" ]]; then printf 'Liquid Glass: ON\n'; else printf 'Liquid Glass: OFF\n'; fi
+    ;;
+  *)
+    printf 'Использование: %s [on|off|status]\n' "${0##*/}" >&2
+    exit 2
+    ;;
+esac

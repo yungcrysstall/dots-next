@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Deprecated: the glass setup now lives in liquid-glass.lua and is switched
+# with ~/.local/bin/liquid-glass on|off|status.
+exec "$(dirname "$0")/liquid-glass" "${1:-status}"

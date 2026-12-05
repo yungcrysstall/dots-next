@@ -1,0 +1,100 @@
+# swrneko // dots-next — Noctalia 5
+#
+# Installed to ~/.config/noctalia/config.toml by install.sh.
+# Anything you change in the Noctalia settings UI is stored separately in
+# ~/.local/state/noctalia/settings.toml and takes priority over this file.
+#
+# Monitor-specific things (desktop widgets, per-output wallpapers) are left out
+# on purpose: their coordinates only make sense on the author's monitor.
+
+[accessibility]
+ui_scale = 1.05
+
+[audio]
+enable_sounds = true
+
+[bar]
+order = [ "default" ]
+
+    [bar.default]
+    background_opacity = 0.62
+    capsule = true
+    capsule_fill = "surface"
+    center = [ "group:g1" ]
+    end = [ "tray", "sysmon", "keyboard_layout", "settings", "session", "control-center" ]
+    font_family = "Inter"
+    margin_ends = 0
+    radius = 22
+    start = [ "launcher", "workspaces", "audio_visualizer", "active_window" ]
+
+        [[bar.default.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        enabled = true
+        fill = "surface"
+        id = "g1"
+        members = [ "clock", "date" ]
+        opacity = 1.0
+        padding = 6.0
+
+[dock]
+active_monitor_only = true
+radius = 22
+
+[osd]
+background_opacity = 0.58
+offset_x = 8
+offset_y = 15
+position = "bottom_center"
+
+[shell]
+app_icon_color = "primary"
+corner_radius_scale = 1.75
+font_family = "Inter"
+time_format = "{:%-I:%M %p}"
+
+    [shell.launcher]
+    provider_prefix = ">"
+
+        [shell.launcher.providers.calculator]
+        global = false
+        prefix = ""
+
+    [shell.panel]
+    launcher_placement = "attached"
+    open_near_click_launcher = true
+    transparency_mode = "glass"
+
+    [shell.screen_corners]
+    enabled = true
+    size = 22
+
+    [shell.shadow]
+    alpha = 1.0
+    direction = "center"
+
+[theme]
+builtin = "Catppuccin"
+community_palette = "EnterpriseMaterial"
+mode = "dark"
+source = "community"
+wallpaper_scheme = "m3-content"
+
+    [theme.templates]
+    builtin_ids = [ "cava", "gtk3", "gtk4", "kcolorscheme", "qt" ]
+
+[widget.audio_visualizer]
+bands = 128
+width = 128
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+tooltip_format = "{:%-I:%M:%S %p}"
+vertical_format = "{:%-I:%M %p}"
+
+[widget.launcher]
+custom_image_colorize = true
+
+[widget.workspaces]
+font_weight = 400
+label_source = "id"
